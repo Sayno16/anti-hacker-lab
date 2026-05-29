@@ -3,8 +3,6 @@
 <head>
     <title>Anti-Hacker Lab</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-
     <style>
 
         *{
@@ -14,231 +12,124 @@
         }
 
         body{
-            font-family:'Orbitron', sans-serif;
-            background:
-                radial-gradient(circle at top left,#12233f,#050b14 45%),
-                radial-gradient(circle at bottom right,#001a2d,#050b14 40%);
-            min-height:100vh;
-            overflow-x:hidden;
+            background:#06111f;
+            font-family:Arial, Helvetica, sans-serif;
             color:white;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
             padding:40px;
         }
 
-        .bg-grid{
-            position:fixed;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            background-image:
-                linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
-            background-size:40px 40px;
-            z-index:-1;
-        }
-
         .container{
-            max-width:1100px;
-            margin:auto;
+            width:100%;
+            max-width:900px;
         }
 
-        .hero{
-            text-align:center;
-            margin-bottom:50px;
-            animation:fadeIn 1s ease;
-        }
-
-        .hero h1{
-            font-size:72px;
-            color:#00e5ff;
-            text-shadow:
-                0 0 10px #00e5ff,
-                0 0 30px #00e5ff,
-                0 0 60px #00e5ff;
-            margin-bottom:20px;
-        }
-
-        .hero p{
-            font-size:20px;
-            color:#9dd6ff;
-            letter-spacing:2px;
-        }
-
-        .main-panel{
-            background:rgba(8,18,32,0.85);
-            border:1px solid rgba(0,229,255,0.4);
-            border-radius:25px;
+        .main-box{
+            background:#0d1d33;
+            border:2px solid #00c3ff;
+            border-radius:20px;
             padding:50px;
-            backdrop-filter:blur(12px);
-            box-shadow:
-                0 0 20px rgba(0,229,255,0.15),
-                inset 0 0 25px rgba(0,229,255,0.05);
-            animation:slideUp 1s ease;
+            box-shadow:0 0 30px rgba(0,195,255,0.25);
         }
 
-        .section-title{
-            font-size:34px;
-            color:#00ffcc;
-            margin-bottom:30px;
-            display:flex;
-            align-items:center;
-            gap:15px;
+        .title{
+            text-align:center;
+            margin-bottom:40px;
         }
 
-        .section-title::before{
-            content:'⚡';
-            font-size:40px;
+        .title h1{
+            font-size:60px;
+            color:#00c3ff;
+            text-shadow:0 0 20px #00c3ff;
+            margin-bottom:15px;
         }
 
-        .form-group{
-            position:relative;
+        .title p{
+            color:#9bb8d3;
+            font-size:20px;
+        }
+
+        .testing-title{
+            font-size:32px;
+            color:#00ff99;
             margin-bottom:25px;
+        }
+
+        form{
+            margin-bottom:35px;
         }
 
         input[type=text]{
             width:100%;
-            background:#08111f;
-            border:2px solid rgba(0,229,255,0.2);
-            padding:22px;
-            border-radius:18px;
-            color:white;
+            padding:18px;
             font-size:18px;
-            transition:0.4s;
+            border:none;
             outline:none;
+            border-radius:12px;
+            background:#08111d;
+            color:white;
+            border:2px solid #12385a;
+            margin-bottom:20px;
+            transition:0.3s;
         }
 
         input[type=text]:focus{
-            border-color:#00e5ff;
-            box-shadow:
-                0 0 15px rgba(0,229,255,0.5),
-                inset 0 0 10px rgba(0,229,255,0.15);
-            transform:scale(1.01);
+            border-color:#00c3ff;
+            box-shadow:0 0 12px #00c3ff;
         }
 
-        input[type=text]::placeholder{
-            color:#5c88a8;
-        }
-
-        .btn{
-            background:linear-gradient(135deg,#00e5ff,#00ff99);
+        button{
+            background:#00c3ff;
+            color:black;
             border:none;
-            padding:18px 40px;
-            color:#021018;
+            padding:16px 35px;
             font-size:18px;
             font-weight:bold;
-            border-radius:16px;
+            border-radius:12px;
             cursor:pointer;
             transition:0.3s;
-            box-shadow:0 0 15px rgba(0,255,170,0.3);
         }
 
-        .btn:hover{
-            transform:translateY(-4px) scale(1.03);
-            box-shadow:
-                0 0 20px rgba(0,255,170,0.6),
-                0 0 40px rgba(0,229,255,0.4);
+        button:hover{
+            background:#00e1ff;
+            transform:scale(1.05);
         }
 
         .result-box{
-            margin-top:35px;
-            background:rgba(0,255,170,0.06);
-            border:1px solid rgba(0,255,170,0.3);
-            border-left:6px solid #00ff99;
-            padding:30px;
-            border-radius:18px;
-            animation:fadeIn 0.6s ease;
+            background:#08111d;
+            border-left:5px solid #00ff99;
+            padding:25px;
+            border-radius:12px;
+            margin-top:20px;
         }
 
         .result-box h2{
             color:#00ff99;
-            margin-bottom:18px;
-            font-size:28px;
-        }
-
-        .guide{
-            margin-top:35px;
-            display:grid;
-            grid-template-columns:1fr 1fr;
-            gap:25px;
-        }
-
-        .guide-card{
-            background:rgba(255,255,255,0.03);
-            border:1px solid rgba(0,229,255,0.15);
-            border-radius:18px;
-            padding:25px;
-            transition:0.3s;
-        }
-
-        .guide-card:hover{
-            transform:translateY(-5px);
-            border-color:#00e5ff;
-            box-shadow:0 0 20px rgba(0,229,255,0.15);
-        }
-
-        .guide-card h3{
-            color:#00e5ff;
             margin-bottom:15px;
-            font-size:24px;
         }
 
-        .guide-card p{
-            color:#b7d4ea;
-            line-height:1.8;
+        .footer{
+            margin-top:40px;
+            text-align:center;
+            color:#7f9bb3;
             font-size:15px;
+        }
+
+        .info{
+            margin-top:25px;
+            background:#101b2c;
+            border:1px solid #1e3955;
+            border-radius:12px;
+            padding:20px;
+            line-height:1.8;
+            color:#b8d2e8;
         }
 
         code{
             color:#00ff99;
-            background:#08111f;
-            padding:4px 8px;
-            border-radius:8px;
-        }
-
-        .footer{
-            text-align:center;
-            margin-top:45px;
-            color:#6f97b5;
-            font-size:14px;
-            letter-spacing:1px;
-        }
-
-        @keyframes fadeIn{
-            from{
-                opacity:0;
-                transform:translateY(20px);
-            }
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
-        }
-
-        @keyframes slideUp{
-            from{
-                opacity:0;
-                transform:translateY(40px);
-            }
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
-        }
-
-        @media(max-width:768px){
-
-            .hero h1{
-                font-size:48px;
-            }
-
-            .guide{
-                grid-template-columns:1fr;
-            }
-
-            .main-panel{
-                padding:30px;
-            }
-
         }
 
     </style>
@@ -246,42 +137,36 @@
 </head>
 <body>
 
-<div class="bg-grid"></div>
-
 <div class="container">
 
-    <div class="hero">
+    <div class="main-box">
 
-        <h1>ANTI-HACKER LAB</h1>
+        <div class="title">
 
-        <p>
-            Advanced XSS & CSRF Security Simulation • CodeIgniter 4
-        </p>
+            <h1>The Anti-Hacker Lab</h1>
 
-    </div>
+            <p>
+                CodeIgniter 4 XSS & CSRF Security Demonstration
+            </p>
 
-    <div class="main-panel">
+        </div>
 
-        <div class="section-title">
-            Security Testing Console
+        <div class="testing-title">
+            XSS & CSRF Testing Area
         </div>
 
         <form method="post">
 
             <?= csrf_field() ?>
 
-            <div class="form-group">
+            <input
+                type="text"
+                name="username"
+                placeholder="Try: <script>alert('Hacked')</script>"
+            >
 
-                <input
-                    type="text"
-                    name="username"
-                    placeholder="Inject payload here..."
-                >
-
-            </div>
-
-            <button type="submit" class="btn">
-                Run Security Test
+            <button type="submit">
+                Submit
             </button>
 
         </form>
@@ -303,48 +188,39 @@
 
         ?>
 
-        <div class="guide">
+        <div class="info">
 
-            <div class="guide-card">
+            <b>How to Test:</b>
 
-                <h3>XSS Test</h3>
+            <br><br>
 
-                <p>
-                    Try:
-                    <br><br>
+            • Type:
+            <code>&lt;b&gt;John&lt;/b&gt;</code>
 
-                    <code>&lt;script&gt;alert('Hacked')&lt;/script&gt;</code>
+            <br>
 
-                    <br><br>
+            • Type:
+            <code>&lt;script&gt;alert('Hacked')&lt;/script&gt;</code>
 
-                    If no popup appears, the application is protected using
-                    <code>esc()</code>.
-                </p>
+            <br><br>
 
-            </div>
+            If the text displays literally and no popup appears,
+            the application is protected against XSS attacks.
 
-            <div class="guide-card">
+            <br><br>
 
-                <h3>CSRF Test</h3>
+            To test CSRF protection, temporarily remove:
+            <code>csrf_field()</code>
 
-                <p>
-                    Temporarily remove
-                    <code>csrf_field()</code>
-                    from the form and submit again.
-
-                    <br><br>
-
-                    The application should return:
-                    <code>403 Forbidden</code>
-                </p>
-
-            </div>
+            then submit the form again.
+            The system should return:
+            <code>403 Forbidden</code>
 
         </div>
 
         <div class="footer">
 
-            CYBERSECURITY LABORATORY • SECURE WEB APPLICATION TESTING
+            Secure Coding Laboratory • CodeIgniter 4 • Cybersecurity Activity
 
         </div>
 
